@@ -3056,7 +3056,7 @@ server <- function(input, output, session) {
                                    pull())))
     
     selectizeInput('search_term', 
-                h4('Search'),
+                h4('Species Search'),
                 species_list,
                 options = list(
                   placeholder = 'Type here...'
