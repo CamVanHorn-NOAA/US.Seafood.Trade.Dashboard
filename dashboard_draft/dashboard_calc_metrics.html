@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.2.475">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Calculating Metrics</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -17,29 +20,58 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1.6em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
 
 
 <script src="dashboard_calc_metrics_files/libs/clipboard/clipboard.min.js"></script>
-<script src="dashboard_calc_metrics_files/libs/quarto-html/quarto.js"></script>
+<script src="dashboard_calc_metrics_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="dashboard_calc_metrics_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="dashboard_calc_metrics_files/libs/quarto-html/popper.min.js"></script>
 <script src="dashboard_calc_metrics_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="dashboard_calc_metrics_files/libs/quarto-html/anchor.min.js"></script>
 <link href="dashboard_calc_metrics_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="dashboard_calc_metrics_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="dashboard_calc_metrics_files/libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="dashboard_calc_metrics_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="dashboard_calc_metrics_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="dashboard_calc_metrics_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="dashboard_calc_metrics_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="www/quarto-style.css">
 </head>
 
-<body class="fullcontent">
+<body class="fullcontent quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 
@@ -60,196 +92,439 @@ ul.task-list li input[type="checkbox"] {
   </div>
   
 
+
 </header>
+
 
 <p>We present summative metrics to visualize trends in seafood catch, production, and trade over time. Specifically, we investigate value (<span class="math inline">\(D\)</span>), volume (<span class="math inline">\(V\)</span>), and price (<span class="math inline">\(P\)</span>) among commercial landings (<span class="math inline">\(C\)</span>), domestic production (i.e., processed products; <span class="math inline">\(J\)</span>), and trade (i.e., exports (<span class="math inline">\(E\)</span>), imports (<span class="math inline">\(I\)</span>), and their difference) as well as more complex trade metrics. Our chosen metrics mirror those investigated in Fissel et al.&nbsp;(2023).</p>
 <p>Some metrics we present are simple to derive. Both value and volume require a simple summation of their respective quantities. Price relates value and volume as a rate in dollars per kilogram. In the case of domestic production, we group value and volume quantities, and thus price rates, by the condition of the product (e.g., canned, smoked, etc.). For trade, we calculated value, volume, and price for exports and imports separately. We relate export and import trade values by calculating the balance, or the difference, of exports and imports through time (<span class="math inline">\(\Delta B\)</span>). Also, we relate exports and imports by calculating the ratio of export to import volumes through time. Other metrics we present are more complex to calculate and present their methods below.</p>
 <dl>
 <dt>Top Five Trading Partners</dt>
 <dd>
-<p>We summarize the net trade value of the top five trading partners (i.e., nations; <span class="math inline">\(c\)</span>) for a given species, group, or category of interest over the five-year period from 2020 to 2024 (<span class="math inline">\(T\)</span>). We determine the top five trading partners by first filtering the data to reflect our chosen time period. Within this period, we sum the total value of product (i.e., species) imported and exported for each trading partner (individual years = <span class="math inline">\(t\)</span>): <span class="math display">\[
-D_{T,c} = \sum_{i = t} D_{I,c,t} + D_{E,c,t}
-\]</span></p>
+<p>We summarize the net trade value of the top five trading partners (i.e., nations; <span class="math inline">\(c\)</span>) for a given species, group, or category of interest over the five-year period from 2020 to 2024 (<span class="math inline">\(T\)</span>). We determine the top five trading partners by first filtering the data to reflect our chosen time period. Within this period, we sum the total value of product (i.e., species) imported and exported for each trading partner (individual years = <span class="math inline">\(t\)</span>): <span class="math display">\[D_{T,c} = \sum_{i = t} D_{I,c,t} + D_{E,c,t}\]</span></p>
 </dd>
 </dl>
-<p>This is contrary to trade balance, which takes the difference of exports and imports rather than the sum. We then identify the five nations (trading partners) that traded the greatest sum of value and filter our original data to only include their trade data during the time period. We finish by calculating the trade balance, or the net export value, for the top five trading partners within each year of the time period. <span class="math display">\[
-\Delta B_{c,t} = \Sigma I_{c,t} - \Sigma E_{c,t}
-\]</span> <br></p>
+<p>This is contrary to trade balance, which takes the difference of exports and imports rather than the sum. We then identify the five nations (trading partners) that traded the greatest sum of value and filter our original data to only include their trade data during the time period. We finish by calculating the trade balance, or the net export value, for the top five trading partners within each year of the time period. <span class="math display">\[\Delta B_{c,t} = \Sigma I_{c,t} - \Sigma E_{c,t}\]</span> <br></p>
 <dl>
 <dt>Multilateral Trade Index (MLTI)</dt>
 <dd>
-<p>The multilateral trade index (MLTI) is a complex metric that compares how trade among the most recent dominant trading partners (i.e., the top trading partners by value of the last calendar year) has changed through time. The MLTI uses the normalized price of a traded product, or the average price of a good traded over some time period (<span class="math inline">\(\bar P_{T}\)</span>), to compare traded value of the product among trading partners relative to a base index. Calculating the base index is not straightforward and requires several steps. We first filter our trade data for exports or imports as desired and summarize the annual value and volume traded for each trading partner therein. <span class="math display">\[
-D_{T,c} = \sum_{i = t} D_{I or E,c,t}
-\]</span> <span class="math display">\[
-V_{T,c} = \sum_{i = t}V_{IorE,c,t}
-\]</span> We then calculate the average trade price, in units of real (i.e., inflation-adjusted) 2024 U.S. dollars per kilogram, for each trading partner from each year. <span class="math display">\[
-P_{T,c} = \frac {D_{T,c}}{V_{T,c}}
-\]</span> This yields at most 21 (as there are 21 years inclusive of the time period 2004 to 2024) average prices for each trading partner. We emphasize “at most” in the prior sentence because not all trading partners necessarily engage in trade with the U.S. for every given year for any given product. We then calculate the average price across the time period by first summing the average annual trade prices per country and then dividing this sum by the product of the number of years and trading partners represented; the final product is a single average price of the traded species across the time period (<span class="math inline">\(\bar P_{T}\)</span>). <span class="math display">\[
-\bar P_{T} = \frac {\sum P_{T,c}}{(\sum^n_t t)(\sum^n_c c)}
-\]</span> The MLTI requires a nation to be selected as the base for the index; we selected the trading partner with the third greatest value traded in 2024 (i.e., the median nation <span class="math inline">\(c_m\)</span>). With this median nation, we derive the Q-index (<span class="math inline">\(Q_b\)</span>), or the normalized value of traded product per year for a given country, by calculating the product of the median nation’s trade volume in the first year of the study period and <span class="math inline">\(\bar P_{T}\)</span>. <span class="math display">\[
-Q_b = V_{c_m,t=1} * \bar P_{T}
-\]</span> This is termed the base Q-index. Finally, we compute a Q-index (<span class="math inline">\(Q\)</span>) for each of 2024’s top trading partners for each year that trade of the product occurred. The dividend of a Q-index and the base Q-index is the MLTI (<span class="math inline">\(M\)</span>). <span class="math display">\[
-M = \frac {Q}{Q_b}
-\]</span> MLTIs that are less than one indicate the relative value of the trading partner’s imports or exports for the given year is less than the base country’s import or export value for the same product in the first year of the time period. Contrarily, MLTIs greater than one indicate the relative value of the trading partner’s imports or exports for the given year is more than the base country’s import or export value for the same product in the first year of the time period. The MLTI of the base country equals 1.00 for the first year of the time period. <br><br><br></p>
+<p>The multilateral trade index (MLTI) is a complex metric that compares how trade among the most recent dominant trading partners (i.e., the top trading partners by value of the last calendar year) has changed through time. The MLTI uses the normalized price of a traded product, or the average price of a good traded over some time period (<span class="math inline">\(\bar P_{T}\)</span>), to compare traded value of the product among trading partners relative to a base index. Calculating the base index is not straightforward and requires several steps. We first filter our trade data for exports or imports as desired and summarize the annual value and volume traded for each trading partner therein. <span class="math display">\[D_{T,c} = \sum_{i = t} D_{I or E,c,t}\]</span></p>
+<p><span class="math display">\[V_{T,c} = \sum_{i = t} V_{I or E,c,t}\]</span> We then calculate the average trade price, in units of real (i.e., inflation-adjusted) 2024 U.S. dollars per kilogram, for each trading partner from each year. <span class="math display">\[P_{T,c} = \frac {D_{T,c}}{V_{T,c}}\]</span> This yields at most 21 (as there are 21 years inclusive of the time period 2004 to 2024) average prices for each trading partner. We emphasize “at most” in the prior sentence because not all trading partners necessarily engage in trade with the U.S. for every given year for any given product. We then calculate the average price across the time period by first summing the average annual trade prices per country and then dividing this sum by the product of the number of years and trading partners represented; the final product is a single average price of the traded species across the time period (<span class="math inline">\(\bar P_{T}\)</span>). <span class="math display">\[\bar P_{T} = \frac {\sum P_{T,c}}{(\sum^n_t t)(\sum^n_c c)}\]</span> The MLTI requires a nation to be selected as the base for the index; we selected the trading partner with the third greatest value traded in 2024 (i.e., the median nation <span class="math inline">\(c_m\)</span>). With this median nation, we derive the Q-index (<span class="math inline">\(Q_b\)</span>), or the normalized value of traded product per year for a given country, by calculating the product of the median nation’s trade volume in the first year of the study period and <span class="math inline">\(\bar P_{T}\)</span>. <span class="math display">\[Q_b = V_{c_m,t=1} * \bar P_{T}\]</span> This is termed the base Q-index. Finally, we compute a Q-index (<span class="math inline">\(Q\)</span>) for each of 2024’s top trading partners for each year that trade of the product occurred. The dividend of a Q-index and the base Q-index is the MLTI (<span class="math inline">\(M\)</span>). <span class="math display">\[M = \frac {Q}{Q_b}\]</span> MLTIs that are less than one indicate the relative value of the trading partner’s imports or exports for the given year is less than the base country’s import or export value for the same product in the first year of the time period. Contrarily, MLTIs greater than one indicate the relative value of the trading partner’s imports or exports for the given year is more than the base country’s import or export value for the same product in the first year of the time period. The MLTI of the base country equals 1.00 for the first year of the time period. <br><br><br></p>
 </dd>
 <dt>Herfindahl Index (HI)</dt>
 <dd>
-<p>The Herfindahl Index (HI) is a parameter that interprets the density of export or import value among trading partners through time. Calculating the HI for exports or imports begins with summing the total trade value (export or import) for each trading partner of the given product in a given year (<span class="math inline">\(D_{c,t}\)</span>). We then calculate the dividend of the annual trade values for each trading partner and the total annual trade value of the traded product to yield a proportion of trade value for each trading partner (<span class="math inline">\(\hat P(D_{EorI,c,t})\)</span>). <span class="math display">\[
-\hat P(D_{EorI,c,t}) = \frac {D_{EorI,c,t}}{\Sigma D_{EorI,c,t}}
-\]</span> The sum of the squares of these proportions is the HI (<span class="math inline">\(H\)</span>)for the given year. <span class="math display">\[
-H_{EorI} = \sum_{i = c} (\hat P(D_{EorI,c,t}))^2
-\]</span> Low HIs indicate that total trade value is split up (i.e., not concentrated) among many trade partners, whereas high HIs indicate that total trade value is more concentrated among fewer trade partners. <br><br><br></p>
+<p>The Herfindahl Index (HI) is a parameter that interprets the density of export or import value among trading partners through time. Calculating the HI for exports or imports begins with summing the total trade value (export or import) for each trading partner of the given product in a given year (<span class="math inline">\(D_{c,t}\)</span>). We then calculate the dividend of the annual trade values for each trading partner and the total annual trade value of the traded product to yield a proportion of trade value for each trading partner (<span class="math inline">\(\hat P(D_{EorI,c,t})\)</span>). <span class="math display">\[\hat P(D_{EorI,c,t}) = \frac {D_{EorI,c,t}}{\Sigma D_{EorI,c,t}}\]</span> The sum of the squares of these proportions is the HI (<span class="math inline">\(H\)</span>)for the given year. <span class="math display">\[H_{EorI} = \sum_{i = c} (\hat P(D_{EorI,c,t}))^2\]</span> Low HIs indicate that total trade value is split up (i.e., not concentrated) among many trade partners, whereas high HIs indicate that total trade value is more concentrated among fewer trade partners. <br><br><br></p>
 </dd>
 <dt>Supply Metrics</dt>
 <dd>
-<p>We calculate several metrics that communicate characteristics of domestic supply of a specified species, group, or category. Apparent supply is the volume of product available in domestic markets through time (<span class="math inline">\(A\)</span>); to calculate apparent supply, we first convert product weight to round weight (see ‘Data Management’ for more information) for exports and imports using a conversion factor specific to the traded product (<span class="math inline">\(F_{E,I}\)</span>): <span class="math display">\[
-V_{round} = V_{product}*F_{E,I}
-\]</span> We then calculate apparent supply by summing the volume of commercial landings and imports and subtracting the volume of exports for a given species. <span class="math display">\[
-A_t = V_{C,t} + V_{I,t} - V_{E,t}
-\]</span> We also present apparent supply relative to domestic production (<span class="math inline">\(R\)</span>), a ratio of apparent supply to the volume of commercial landings for the given product. <span class="math display">\[
-R_t = \frac {A_t}{V_{C,t}}
-\]</span> Ratios greater than one indicate a greater volume of imports than exports, and ratios less than one indicate a greater volume of exports than imports. The last metric we present is the unexported domestic production relative to apparent supply (<span class="math inline">\(U\)</span>). This communicates what percentage of the domestic volume (apparent supply) of a product derives from retained domestic catch (i.e., the volume of commercial landings not exported, or commercial landing volume less export volume). <span class="math display">\[
-U_{t} = \frac {V_{C,t} - V_{E,t}}{A_t} * 100\%
-\]</span> This is a rough approximation because exports can be of raw catch, which do not undergo processing and are thus not reflected in processed production volume. Low percentages suggest imports comprise most domestic supply, whereas high percentages suggest domestic production comprises most domestic supply. All apparent supply related metrics use round weights in calculations.</p>
+<p>We calculate several metrics that communicate characteristics of domestic supply of a specified species, group, or category. Apparent supply is the volume of product available in domestic markets through time (<span class="math inline">\(A\)</span>); to calculate apparent supply, we first convert product weight to round weight (see the “Data Management” tab for more information) for exports and imports using a conversion factor specific to the traded product (<span class="math inline">\(F_{E,I}\)</span>): <span class="math display">\[V_{round} = V_{product}*F_{E,I}\]</span> We then calculate apparent supply by summing the volume of commercial landings and imports and subtracting the volume of exports for a given species. <span class="math display">\[A_t = V_{C,t} + V_{I,t} - V_{E,t}\]</span> We also present apparent supply relative to domestic production (<span class="math inline">\(R\)</span>), a ratio of apparent supply to the volume of commercial landings for the given product. <span class="math display">\[R_t = \frac {A_t}{V_{C,t}}\]</span> Ratios greater than one indicate a greater volume of imports than exports, and ratios less than one indicate a greater volume of exports than imports. The last metric we present is the unexported domestic production relative to apparent supply (<span class="math inline">\(U\)</span>). This communicates what percentage of the domestic volume (apparent supply) of a product derives from retained domestic catch (i.e., the volume of commercial landings not exported, or commercial landing volume less export volume). <span class="math display">\[U_{t} = \frac {V_{C,t} - V_{E,t}}{A_t} * 100\%\]</span> This is a rough approximation because exports can be of raw catch, which do not undergo processing and are thus not reflected in processed production volume. Low percentages suggest imports comprise most domestic supply, whereas high percentages suggest domestic production comprises most domestic supply. All apparent supply related metrics use round weights in calculations.</p>
 </dd>
 </dl>
 
 </main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    target: function(trigger) {
-      return trigger.previousElementSibling;
-    }
-  });
-  clipboard.on('success', function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
-      }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  });
-  function tippyHover(el, contentFn) {
-    const config = {
-      allowHTML: true,
-      content: contentFn,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start'
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
     };
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      return note.innerHTML;
-    });
-  }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
-    } else {
-      return undefined;
+      return false;
     }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
       });
     }
-  }
-});
-</script>
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 </div> <!-- /content -->
+
 
 
 
