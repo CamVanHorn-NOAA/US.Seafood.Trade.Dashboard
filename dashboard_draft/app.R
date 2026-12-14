@@ -1995,7 +1995,7 @@ ui <- page_fluid(
     navset_tab(
       nav_panel(
         title = h5(icon(name = NULL,
-                        class = 'dashboard_icon'), 'DASHBOARD'),
+                        class = 'dashboard_icon'), 'Dashboard'),
         fluidRow(
           div(
             style = 'border-radius: 12px;
@@ -2366,7 +2366,7 @@ ui <- page_fluid(
         class = 'info-tab',
         title = h5(icon(name = NULL,
                         class = 'intro_icon'),
-                   'INFORMATION & METHODS'),
+                   'Information & Methods'),
         navset_card_pill(
           nav_panel(title = h6('Introduction'),
                     htmlOutput('intro')),
