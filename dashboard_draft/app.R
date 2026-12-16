@@ -172,7 +172,7 @@ tooltip_subheading <- paste0(
 ###
 # Plot Aesthetic Objects -------------------------------------------------------
 plot_title_size <- 22
-plot_title_color <- '#02233E'
+plot_title_color <- '#001743'
 axis_title_size <- 15
 axis_value_size <- 13
 # fonts
@@ -1675,7 +1675,7 @@ plot_mlti <- function(mlti_data, region, exports = F, imports = F, species) {
     geom_line(aes(group = COUNTRY_NAME),
               linewidth = 1.25) +
     geom_point(color = 'black',
-               size = 2.5) +
+               size = 3.5) +
     scale_x_discrete(breaks = seq(2006, 2022, by = 4)) +
     scale_color_manual(values = mlti_colors) +
     # hline sets baseline to compare points from base index for all plots
@@ -1886,25 +1886,26 @@ replace_null <- function(input) {
 
 # Colors -----------------------------------------------------------------------
 # Balance plot colors
-balance_colors <- c('#B3EDEF', '#1ECAD3', '#005761')
-names(balance_colors) <- levels(factor(levels = c('Exports', 'Imports', 'Trade Balance')))
+export_color <- c('#5EB6D9')
+import_color <- c('#056FB7')
+balance_colors <- c(export_color, import_color, '#002364')
+names(balance_colors) <- levels(factor(levels = c('Exports', 'Imports', 
+                                                  'Trade Balance')))
 top5_colors <- c('#C6E6F0', '#5EB6D9', '#0085CA', '#003087', '#002364')
 names(top5_colors) <- levels(factor(levels = c(2021:2025)))
-export_color <- c('#003087')
-import_color <- c('#0085CA')
-trade_price_color <- c('#A6D4EC')
+trade_price_color <- c('#001743')
 landings_colors <- c('#853B00', '#FFAB38')
-supply_color <- c('#008DA8')
+supply_color <- c('#00797F')
 share_color <- c('#005E5E')
 
 # colors designed primarily for processed products at the moment
 pp_colors <- c('#853B00', '#DB6015', '#FF8400', '#FFAB38', 
-               '#A8821B', '#DDBB25', '#F0D302', '#FFFF65', 
+               '#A8821B', '#DDBB25', '#F0DE02', '#FFFF65', 
                '#B1DC6B', '#76BC21', '#4B8320', '#365E17',
                '#005E5E', '#00797F', '#1EBEC7', '#90DFE3',
                '#5EB6D9', '#0085CA', '#003087', '#002364',
                '#001743', '#3B469A', '#5761C0', '#737BE6',
-               '#9A9A9A', '#646464', '#323C46')
+               '#A5AAAF', '#44545F', '#323C46')
 
 # They are organized here in the same order and line as 'colors' above
 names(pp_colors) <- levels(factor(levels = c(
@@ -1918,7 +1919,7 @@ names(pp_colors) <- levels(factor(levels = c(
 
 # Because the countries will change based on the selected species,
   # the colors have no mapping
-mlti_colors <- c('#A6D4EC', '#54ADDB', '#B3EDEF', '#6DDBE1', '#005761')
+mlti_colors <- c('#0085CA', '#003087', '#5761C0', '#4B8320', '#00797F')
 # App --------------------------------------------------------------------------
 # Define UI --------------------------------------------------------------------
 ui <- page_fluid(
