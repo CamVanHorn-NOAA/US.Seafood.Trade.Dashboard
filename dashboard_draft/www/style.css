@@ -3,7 +3,7 @@
 /* Text formats */
 /* Banner subheader */
 p {
-  font-family: "Arial Narrow", sans-serif; 
+  font-family: "Open Sans", sans-serif; 
   font-weight: normal;
   font-size: clamp(1.65rem, 1.5cqw, 1.5cqw);
   color: #003087; 
@@ -11,7 +11,7 @@ p {
 
 /* Banner header */
 h1 {
-  font-family: "Cambria", sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-weight: bold;
   color: #003087;
   font-size: clamp(4rem, 4cqw, 4cqw); 
@@ -20,7 +20,7 @@ h1 {
 
 /* Species Selection */
 h2 {
-  font-family: "Cambria";
+  font-family: "Open Sans";
   text-align: left;
   color: #C6E6F0;
   font-size: 35px;
@@ -29,7 +29,7 @@ h2 {
 
 /* Section Headers */
 h3 {
-  font-family: "Cambria";
+  font-family: "Open Sans";
   font-size: 28px;
   font-variant: small-caps;
   color: #44545F;
@@ -39,7 +39,7 @@ h3 {
 
 /* Dropdown Headers */
 h4 {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-weight: bold;
   font-size: 20px;
   color: #FFFFFF; 
@@ -48,7 +48,7 @@ h4 {
 
 /* Tab Titles */
 h5 {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-size: 19px; 
   font-weight: bold; 
   margin-top: 5px;
@@ -57,7 +57,7 @@ h5 {
 
 /* Pill Titles */
 h6 {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-size: 20px;
   margin-bottom: 0rem; 
 }
@@ -77,7 +77,7 @@ h6 {
 
 /* Checkboxes */
 .shiny-input-container .checkbox label {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   color: #FFFFFF;
   font-size: 18px;
 }
@@ -145,7 +145,7 @@ h6 {
 
 /* Reset Button */
 .btn-warning {
-  font-family: "Arial Narrow";
+  font-family: "Open Sans";
   font-size: 18px;
   color: #FFFFFF;
   background: #002364;
@@ -175,14 +175,14 @@ h6 {
   background: #F1F2F3;
   border-color: #5EB6D9;
   box-shadow: 0px 0px 4px 0.1rem #5EB6D9;
-  font-family: "Arial Narrow";
+  font-family: "Open Sans";
   font-size: 17px;
   color: #001743;
 }
 
 .selectize-input {
   background: #F1F2F3;
-  font-family: "Arial Narrow";
+  font-family: "Open Sans";
   font-size: 17px;
   color: #001743;
   border: transparent;
@@ -190,7 +190,7 @@ h6 {
 
 .selectize-dropdown {
   background: #F1F2F3;
-  font-family: "Arial Narrow";
+  font-family: "Open Sans";
   font-size: 17px;
   color: #001743;
 }
@@ -215,7 +215,7 @@ h6 {
 }
 
 label.form-check-label {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-weight: normal;
   font-size: 18px;
   color: #FFFFFF;
@@ -229,7 +229,7 @@ label.form-check-label {
 
 /* Download Buttons */
 .btn-default.shiny-download-link {
-  font-family: 'Arial Narrow'; 
+  font-family: 'Open Sans'; 
   font-size: 17px;
   padding-bottom: 10px;
   padding-left: 20px; 
@@ -280,7 +280,7 @@ label.form-check-label {
 
 /* Nav Tabs */
 .nav-tabs .nav-link.active, .nav-tabs>li>a.active {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-weight: bold;
   font-size: 19px;
   color: #002364;
@@ -299,7 +299,7 @@ label.form-check-label {
 }
 
 .nav-tabs .nav-link, .nav-tabs>li>a {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-weight: bold; 
   font-size: 19px; 
   color: #002364;
@@ -318,7 +318,7 @@ label.form-check-label {
 }
 
 .nav-tabs .nav-link:hover, .nav-tabs>li>a:hover {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-weight: bold;
   font-size: 19px;
   border-color: #C6E6F0;
@@ -365,7 +365,7 @@ label.form-check-label {
 }
 
 .nav-pills .nav-link.active {
-  font-family: "Arial Narrow";
+  font-family: "Open Sans";
   color: #FFFFFF;
   background: #056FB7;
   transition: background 0.15s ease-in-out, color 0.15s ease-in-out;
@@ -374,7 +374,7 @@ label.form-check-label {
 }
 
 .nav-pills {
-  font-family: "Arial Narrow";
+  font-family: "Open Sans";
   color: #056FB7;
 }
 
@@ -397,7 +397,7 @@ label.form-check-label {
 }
 
 .tooltip-inner {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-size: 20px;
   color: #FFFFFF;
   max-width: 600px !important;
@@ -429,7 +429,7 @@ g.hovertext > path {opacity: .9;}
 
 
 .form-check-label {
-  font-family: "Cambria";
+  font-family: "Open Sans";
   font-weight: bold;
   cursor: pointer;
 }
