@@ -5223,8 +5223,8 @@ server <- function(input, output, session) {
     }
     
     # create legend icons
-    exp_icon <- tooltip_line_icon('#003087', 16)
-    imp_icon <- tooltip_line_icon('#0085CA', 16)
+    exp_icon <- tooltip_line_icon(export_color, 16)
+    imp_icon <- tooltip_line_icon(import_color, 16)
     
     left_pos <- click_info$coords_css$x + 10 # Offset to right of point
     top_pos <- click_info$coords_css$y - 10 # Offset above point
