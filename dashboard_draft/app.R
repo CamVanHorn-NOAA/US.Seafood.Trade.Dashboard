@@ -1946,7 +1946,7 @@ ui <- page_fluid(
       
       # animal icons
       img(id = 'animal-icon',
-          src = 'graphics_icons/sfd_banner-blue-fish.png')
+          src = 'graphics_icons/sfd_banner-blue-fish2.png')
       ),
   page_sidebar(
   sidebar = sidebar(
