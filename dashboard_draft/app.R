@@ -1970,8 +1970,13 @@ ui <- page_fluid(
     uiOutput('filter_4'), 
     h2('Other Options'),
     uiOutput('filter_region'),
-    input_switch('units', 'Imperial Units (lb)'),
-    input_switch('inflation', 'Inflation-Adjusted (Real 2025 USD)', value = T),
+    input_switch('units', label = 'Imperial Units (lb)') |>
+      tagAppendAttributes(.cssSelector = 'input', 
+                          `aria-label` = 'Imperial Units (lb)'),
+    input_switch('inflation', 
+                 'Inflation-Adjusted (Real 2025 USD)', value = T) |>
+      tagAppendAttributes(.cssSelector = 'input', 
+                          `aria-label` = 'Inflation-Adjusted (Real 2025 USD)'),
     uiOutput('trade_unfilter_button'),
     uiOutput('product_unfilter_button'),
     uiOutput('landings_unfilter_button'),
