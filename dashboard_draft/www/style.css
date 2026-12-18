@@ -3,61 +3,61 @@
 /* Text formats */
 /* Banner subheader */
 p {
-  font-family: "Arial Narrow", sans-serif; 
+  font-family: "Open Sans", sans-serif; 
   font-weight: normal;
-  font-size: clamp(1.65rem, 1.5cqw, 1.5cqw); 
-  color: #05477D;
+  font-size: clamp(1.65rem, 1.5cqw, 1.5cqw);
+  color: #003087; 
 }
 
 /* Banner header */
 h1 {
-  font-family: "Cambria", sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-weight: bold;
-  color: #05477D;
+  color: #003087;
   font-size: clamp(4rem, 4cqw, 4cqw); 
   margin-bottom: -15px;
 }
 
 /* Species Selection */
 h2 {
-  font-family: "Cambria";
+  font-family: "Open Sans";
   text-align: left;
-  color: #DAEFF8;
+  color: #C6E6F0;
   font-size: 35px;
   margin-bottom: -8px;
 }
 
 /* Section Headers */
 h3 {
-  font-family: "Cambria";
+  font-family: "Open Sans";
   font-size: 28px;
   font-variant: small-caps;
-  color: #808080;
+  color: #44545F;
   font-weight: bold;
   margin-bottom: -30px;
 }
 
 /* Dropdown Headers */
 h4 {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-weight: bold;
   font-size: 20px;
-  color: white; 
+  color: #FFFFFF; 
   margin-bottom: 0rem;
 }
 
 /* Tab Titles */
 h5 {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-size: 19px; 
   font-weight: bold; 
   margin-top: 5px;
-  color: #2B70B1;
+  color: #003087;
 }
 
 /* Pill Titles */
 h6 {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-size: 20px;
   margin-bottom: 0rem; 
 }
@@ -72,13 +72,13 @@ h6 {
 .bslib-sidebar-layout>.main {
   padding-left: 45px; 
   padding-right: 45px;
-  background: #f2f2f2;
+  background: #F1F2F3;
 }
 
 /* Checkboxes */
 .shiny-input-container .checkbox label {
-  font-family: 'Arial Narrow';
-  color: white;
+  font-family: 'Open Sans';
+  color: #FFFFFF;
   font-size: 18px;
 }
 
@@ -93,7 +93,7 @@ h6 {
 
 /* Banner */
 #banner {
-  background: linear-gradient(144deg, #DAEFF8 30%, #69BBFC 100%);
+  background: linear-gradient(144deg, #C6E6F0 30%, #5EB6D9 100%);
   width: 100%;
   height: 16vh;
   display: flex;
@@ -126,7 +126,7 @@ h6 {
 
 /* Sidebar */
 .bslib-sidebar-layout>.sidebar {
-  background: #2B70B1;
+  background: #056FB7;
 }
 
 .bslib-sidebar-layout>.collapse-toggle>.collapse-icon {
@@ -145,80 +145,80 @@ h6 {
 
 /* Reset Button */
 .btn-warning {
-  font-family: "Arial Narrow";
+  font-family: "Open Sans";
   font-size: 18px;
-  color: white;
-  background: #05477D;
-  border-color: #05477D;
+  color: #FFFFFF;
+  background: #002364;
+  border-color: #002364;
   border-radius: 200px;
-    --bs-btn-active-bg: #05477D;
-    --bs-btn-active-border-color: #2B70B1;
-    --bs-btn-active-color: white;
+    --bs-btn-active-bg: #002364;
+    --bs-btn-active-border-color: #002364;
+    --bs-btn-active-color: #FFFFFF;
     --bs-btn-padding-y: 0.5em;
 }
 
 .btn-warning:hover {
-  color: white;
-  background: #05477D;
-  border-color: #05477D;
-  box-shadow: 0px 0px 10px #DAEFF8;
+  color: #FFFFFF;
+  background: #002364;
+  border-color: #002364;
+  box-shadow: 0px 0px 10px #F1F2F3;
 }
 
 .btn-warning:active {
-  box-shadow: 0px 0px 0px white;
+  box-shadow: 0px 0px 0px #FFFFFF;
 }
 
 
 
 /* Dropdown menus */
 .selectize-input.focus {
-  background: #DAEFF8;
+  background: #F1F2F3;
   border-color: #5EB6D9;
   box-shadow: 0px 0px 4px 0.1rem #5EB6D9;
-  font-family: "Arial Narrow";
+  font-family: "Open Sans";
   font-size: 17px;
-  color: #02233E;
+  color: #001743;
 }
 
 .selectize-input {
-  background: #DAEFF8;
-  font-family: "Arial Narrow";
+  background: #F1F2F3;
+  font-family: "Open Sans";
   font-size: 17px;
-  color: #02233E;
+  color: #001743;
   border: transparent;
 }
 
 .selectize-dropdown {
-  background: #DAEFF8;
-  font-family: "Arial Narrow";
+  background: #F1F2F3;
+  font-family: "Open Sans";
   font-size: 17px;
-  color: #02233E;
+  color: #001743;
 }
 
 .selectize-input input {
-  background: #DAEFF8;
+  background: #F1F2F3;
   font-size: 17px;
-  color: #02233E;
+  color: #001743;
 }
 
 .selectize-input.full {
-  background: #DAEFF8;
-  color: #02233E;
+  background: #F1F2F3;
+  color: #001743;
 }
 
 
 
 /* Switches */
 .form-check-input:checked {
-  background-color: #05477D;
-  border-color: #05477D;
+  background-color: #002364;
+  border-color: #002364;
 }
 
 label.form-check-label {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-weight: normal;
   font-size: 18px;
-  color: white;
+  color: #FFFFFF;
 }
 /* Doesn't work */
 .form-group .shiny-input-container {
@@ -229,25 +229,25 @@ label.form-check-label {
 
 /* Download Buttons */
 .btn-default.shiny-download-link {
-  font-family: 'Arial Narrow'; 
+  font-family: 'Open Sans'; 
   font-size: 17px;
   padding-bottom: 10px;
   padding-left: 20px; 
   background: transparent;
-  border-color: #2699FC;
-  color: white;
+  border-color: #5EB6D9;
+  color: #FFFFFF;
   text-align: left;
 }
 
 .btn-default.shiny-download-link:hover {
   background: #002364 !important;
   border-color: #002364 !important;
-  color: white !important;
+  color: #FFFFFF !important;
 }
 
 .btn-default.shiny-download-link:active {
-  border-color: #2699FC !important;
-  color: white !important;
+  border-color: #5EB6D9 !important;
+  color: #FFFFFF !important;
 }
 
 
@@ -259,10 +259,10 @@ label.form-check-label {
 }
 /* This makes overlap with nav tabs */
 .bslib-card {
-  border-color: #B6DCF5;
+  border-color: #C6E6F0;
   border-width: 4px;
   border-radius: 20px;
-  box-shadow: 5px 10px 15px 1px #E8E8E8;
+  box-shadow: 5px 10px 15px 1px #F1F2F3;
   
   margin-top: -30px;
   margin-bottom: 45px;
@@ -280,12 +280,12 @@ label.form-check-label {
 
 /* Nav Tabs */
 .nav-tabs .nav-link.active, .nav-tabs>li>a.active {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-weight: bold;
   font-size: 19px;
   color: #002364;
-  background: #B6DCF5;
-  border-color: #B6DCF5;
+  background: #C6E6F0;
+  border-color: #C6E6F0;
   border-width: 4px;
   border-top-right-radius: 20px;
   border-top-left-radius: 20px;
@@ -299,7 +299,7 @@ label.form-check-label {
 }
 
 .nav-tabs .nav-link, .nav-tabs>li>a {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-weight: bold; 
   font-size: 19px; 
   color: #002364;
@@ -318,10 +318,10 @@ label.form-check-label {
 }
 
 .nav-tabs .nav-link:hover, .nav-tabs>li>a:hover {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-weight: bold;
   font-size: 19px;
-  border-color: #B6DCF5;
+  border-color: #C6E6F0;
   border-width: 4px;
   border-top-right-radius: 20px;
   border-top-left-radius: 20px;
@@ -336,7 +336,7 @@ label.form-check-label {
 
 .nav-link, .nav-tabs>li>a {
   transition: border-color 0.15s ease-in-out;
-  border-color: #B6DCF5;
+  border-color: #C6E6F0;
   padding-top: 2px;
   padding-right: 21px;
   padding-left: 21px;
@@ -358,29 +358,29 @@ label.form-check-label {
   margin-left: 20px;
 }
 .nav-pills .nav-link {
-  color: #2699FC;
+  color: #056FB7;
   font-size: 17px;
   padding-top: 12px; 
   padding-bottom: 12px;
 }
 
 .nav-pills .nav-link.active {
-  font-family: "Arial Narrow";
-  color: #fff;
-  background: #2B70B1;
+  font-family: "Open Sans";
+  color: #FFFFFF;
+  background: #056FB7;
   transition: background 0.15s ease-in-out, color 0.15s ease-in-out;
   padding-top: 12px; 
   padding-bottom: 12px;
 }
 
 .nav-pills {
-  font-family: "Arial Narrow";
-  color: #2699FC;
+  font-family: "Open Sans";
+  color: #056FB7;
 }
 
 .nav-pills>li>a:hover {
-  color: #fff; 
-  background: #B6DCF5;
+  color: #002364; 
+  background: #C6E6F0;
   transition: background 0.15s ease-in-out, color 0.15s ease-in-out;
   padding-top: 12px; 
   padding-bottom: 12px;
@@ -397,9 +397,9 @@ label.form-check-label {
 }
 
 .tooltip-inner {
-  font-family: 'Arial Narrow';
+  font-family: 'Open Sans';
   font-size: 20px;
-  color: white;
+  color: #FFFFFF;
   max-width: 600px !important;
   width: auto !important;
   background-color: #002364 !important;
@@ -429,7 +429,7 @@ g.hovertext > path {opacity: .9;}
 
 
 .form-check-label {
-  font-family: "Cambria";
+  font-family: "Open Sans";
   font-weight: bold;
   cursor: pointer;
 }
@@ -447,8 +447,8 @@ g.hovertext > path {opacity: .9;}
 #download_page1, #download_landings_page1, #download_products_page1,
 #download_page2, #download_landings_page2, #download_products_page2,
 #download_page3, #download_products_page3, #download_page4 {
-  border-color: #B6DCF5;
-  background: #B6DCF5;
+  border-color: #C6E6F0;
+  background: #C6E6F0;
   color: #002364;
   text-align: center; !important
 }
