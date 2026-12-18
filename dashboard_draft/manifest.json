@@ -3886,16 +3886,16 @@
       "checksum": "fcccd3aa4d025c5f9471bdf9d7db9ed1"
     },
     "dashboard_calc_metrics.html": {
-      "checksum": "5cc8f358720332db3a51b7fb355bb5fe"
+      "checksum": "885001a797d1389309267c8adcffc03c"
     },
     "dashboard_calc_metrics.qmd": {
       "checksum": "1d0f42be54bfa9075cc35b66e13479c6"
     },
     "dashboard_calc_metrics_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css": {
-      "checksum": "efbb37e9afcc02144ebbc7afd12a776f"
+      "checksum": "69e1370d24f3588a03c347013214cccc"
     },
     "dashboard_calc_metrics_files/libs/bootstrap/bootstrap-icons.css": {
-      "checksum": "886da841d7421705f715f600c5ff11bb"
+      "checksum": "c57a0a34a03a66c2f0b29a1fddc8aa43"
     },
     "dashboard_calc_metrics_files/libs/bootstrap/bootstrap-icons.woff": {
       "checksum": "efe54401ef52214fd3b701e23ff88c5f"
@@ -3904,28 +3904,28 @@
       "checksum": "c3d94fc928527d3d5ff9475017cd76ce"
     },
     "dashboard_calc_metrics_files/libs/bootstrap/bootstrap.min.js": {
-      "checksum": "e2b09c06f0e714b6144a6788a28e3950"
+      "checksum": "13e7cde0b66bf81424927231819f2616"
     },
     "dashboard_calc_metrics_files/libs/clipboard/clipboard.min.js": {
-      "checksum": "15f52a1ee547f2bdd46e56747332ca2d"
+      "checksum": "722242f7b6e0fa3b8d25070388a5c826"
     },
     "dashboard_calc_metrics_files/libs/quarto-html/anchor.min.js": {
-      "checksum": "91bcf6cd1fd88fec3f109811e5fc3546"
+      "checksum": "1d0d5a0fbdee0fe4cad01b18ca781d13"
     },
     "dashboard_calc_metrics_files/libs/quarto-html/popper.min.js": {
-      "checksum": "3a4a291ccf3f1ea0f82b641542fd3827"
+      "checksum": "c04c707933aaedbb017737dfe0a0de7f"
     },
     "dashboard_calc_metrics_files/libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css": {
-      "checksum": "845c23b38eaddc0f92fda52bfe77a8c8"
+      "checksum": "a587ec82f83d3b82ade705e61038f7a8"
     },
     "dashboard_calc_metrics_files/libs/quarto-html/quarto-syntax-highlighting.css": {
       "checksum": "099cd394577c915952e100d918f76f84"
     },
     "dashboard_calc_metrics_files/libs/quarto-html/quarto.js": {
-      "checksum": "6f4245742deb3cc92337dbe2701ccfe1"
+      "checksum": "cd2508e785060b3e248c63d24d86bb3d"
     },
     "dashboard_calc_metrics_files/libs/quarto-html/tabsets/tabsets.js": {
-      "checksum": "e8d6a8862b33ccc461f8fd532e05b365"
+      "checksum": "f620ca0627f21a65c655c4a19c33f080"
     },
     "dashboard_calc_metrics_files/libs/quarto-html/tippy.css": {
       "checksum": "ebd6f8ce46a677e1a4f5f8a8317109a9"
@@ -3934,7 +3934,7 @@
       "checksum": "d828775275749701b48bd9d958814111"
     },
     "dashboard_contact_us.html": {
-      "checksum": "431a0b3a6b6ce99feb3dc235af6ce299"
+      "checksum": "0dc29bac591210c9501d942e8324a39b"
     },
     "dashboard_contact_us.qmd": {
       "checksum": "a4977963945375995925f940bc08d234"
@@ -3982,16 +3982,16 @@
       "checksum": "d828775275749701b48bd9d958814111"
     },
     "dashboard_data_collection.html": {
-      "checksum": "3f35ca243e7cdb7273b7083bfd96618e"
+      "checksum": "8f586da6d0f46ac9a1d1ac48e8ffd654"
     },
     "dashboard_data_collection.qmd": {
       "checksum": "1834c54f8ac48d4ea214f4e9deee75fe"
     },
     "dashboard_data_collection_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css": {
-      "checksum": "efbb37e9afcc02144ebbc7afd12a776f"
+      "checksum": "69e1370d24f3588a03c347013214cccc"
     },
     "dashboard_data_collection_files/libs/bootstrap/bootstrap-icons.css": {
-      "checksum": "886da841d7421705f715f600c5ff11bb"
+      "checksum": "c57a0a34a03a66c2f0b29a1fddc8aa43"
     },
     "dashboard_data_collection_files/libs/bootstrap/bootstrap-icons.woff": {
       "checksum": "efe54401ef52214fd3b701e23ff88c5f"
@@ -4000,28 +4000,28 @@
       "checksum": "c3d94fc928527d3d5ff9475017cd76ce"
     },
     "dashboard_data_collection_files/libs/bootstrap/bootstrap.min.js": {
-      "checksum": "e2b09c06f0e714b6144a6788a28e3950"
+      "checksum": "13e7cde0b66bf81424927231819f2616"
     },
     "dashboard_data_collection_files/libs/clipboard/clipboard.min.js": {
-      "checksum": "15f52a1ee547f2bdd46e56747332ca2d"
+      "checksum": "722242f7b6e0fa3b8d25070388a5c826"
     },
     "dashboard_data_collection_files/libs/quarto-html/anchor.min.js": {
-      "checksum": "91bcf6cd1fd88fec3f109811e5fc3546"
+      "checksum": "1d0d5a0fbdee0fe4cad01b18ca781d13"
     },
     "dashboard_data_collection_files/libs/quarto-html/popper.min.js": {
-      "checksum": "3a4a291ccf3f1ea0f82b641542fd3827"
+      "checksum": "c04c707933aaedbb017737dfe0a0de7f"
     },
     "dashboard_data_collection_files/libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css": {
-      "checksum": "845c23b38eaddc0f92fda52bfe77a8c8"
+      "checksum": "a587ec82f83d3b82ade705e61038f7a8"
     },
     "dashboard_data_collection_files/libs/quarto-html/quarto-syntax-highlighting.css": {
       "checksum": "099cd394577c915952e100d918f76f84"
     },
     "dashboard_data_collection_files/libs/quarto-html/quarto.js": {
-      "checksum": "6f4245742deb3cc92337dbe2701ccfe1"
+      "checksum": "cd2508e785060b3e248c63d24d86bb3d"
     },
     "dashboard_data_collection_files/libs/quarto-html/tabsets/tabsets.js": {
-      "checksum": "e8d6a8862b33ccc461f8fd532e05b365"
+      "checksum": "f620ca0627f21a65c655c4a19c33f080"
     },
     "dashboard_data_collection_files/libs/quarto-html/tippy.css": {
       "checksum": "ebd6f8ce46a677e1a4f5f8a8317109a9"
@@ -4030,7 +4030,7 @@
       "checksum": "d828775275749701b48bd9d958814111"
     },
     "dashboard_data_management.html": {
-      "checksum": "70cb098a344a246e1cd41879368738dd"
+      "checksum": "2778b47578af35275141ea99f7902786"
     },
     "dashboard_data_management.qmd": {
       "checksum": "a243798d55a80e7dbd37968532bee0c3"
@@ -4078,7 +4078,7 @@
       "checksum": "d828775275749701b48bd9d958814111"
     },
     "dashboard_data_sourcing.html": {
-      "checksum": "12d27a4e8bc4729dd4a85ef1b24b9d7c"
+      "checksum": "68b3248f7cdc6af3c28e99795196a493"
     },
     "dashboard_data_sourcing.qmd": {
       "checksum": "01424f48b47ce884674ca4930991685d"
@@ -4126,7 +4126,7 @@
       "checksum": "d828775275749701b48bd9d958814111"
     },
     "dashboard_intro.html": {
-      "checksum": "388ecbddc5b4ef173556e5c24d4e5de0"
+      "checksum": "82f35a24606fdfbf4adf14f7e9f4ef41"
     },
     "dashboard_intro.qmd": {
       "checksum": "7fb04386b165b2f09b75cadf9896f1cd"
@@ -4174,7 +4174,7 @@
       "checksum": "d828775275749701b48bd9d958814111"
     },
     "dashboard_region_doc.html": {
-      "checksum": "2f3ddc8a293487efc8ad56d14a149394"
+      "checksum": "d1b751355c5d821f5f42e951ddeb5ec9"
     },
     "dashboard_region_doc.qmd": {
       "checksum": "c7fb3f7900ed16684f6a903dd90d0a79"
@@ -4318,7 +4318,7 @@
       "checksum": "d828775275749701b48bd9d958814111"
     },
     "how-to-dashboard.html": {
-      "checksum": "86a31ce3d0e144b82577686dd8667555"
+      "checksum": "0a265831373dadc42bc60517932d39ee"
     },
     "how-to-dashboard.qmd": {
       "checksum": "178cc1ed7ba453984dd0efb529fe82cd"
