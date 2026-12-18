@@ -1926,6 +1926,9 @@ ui <- page_fluid(
   # add link to CSS sheet
   includeCSS(file.path('www', 'style.css')),
   
+  # set page name (andi compliant)
+  tags$head(tags$title('NOAA Fisheries Seafood Dashboard')),
+  
   # Banner
   div(id = 'banner',
       
